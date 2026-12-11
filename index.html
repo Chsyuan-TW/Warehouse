@@ -35,10 +35,9 @@
     --table:#4a3022; --table-d:#352117; --table-top:#654431; color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--font);
   padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-#app{height:100%;display:flex;flex-direction:column;gap:10px;min-height:0}
+#app{display:flex;flex-direction:column;gap:10px}
 button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;line-height:1.3}
 button:hover{border-color:var(--water)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--water);outline-offset:2px}
@@ -77,15 +76,15 @@ h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.03em}
 .sync[data-s=db]::before{background:var(--ok)}
 .sync[data-s=local]::before,.sync[data-s=err]::before{background:var(--warn)}
 
-.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:12px}
-.stage{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:0}
-#scene{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:clamp(420px,43vw,860px);gap:12px}   /* fixed by width, never by the picture or the window height, so the page never stretches or leaves blank space */
+.stage{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;overflow:clip;min-height:0}
+#scene{position:absolute;left:0;top:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
 .hint{position:absolute;left:10px;top:10px;font-size:12.5px;color:var(--muted);pointer-events:none;background:color-mix(in srgb,var(--surface) 88%,transparent);padding:3px 9px;border-radius:6px;max-width:calc(100% - 110px)}
 .back{position:absolute;right:10px;top:8px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;min-height:0}
 @media (max-width:820px){
-  .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(190px,1fr) minmax(0,auto)}
-  .panel{max-height:56vh}
+  .main{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(280px,84vw,520px) auto}
+  .panel{max-height:640px}
 }
 
 .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
@@ -240,7 +239,9 @@ details textarea{margin:6px 0}
 .navarrow[hidden]{display:none}
 .navarrow svg{width:26px;height:26px}
 .navarrow.prev{left:10px} .navarrow.next{right:10px}
-@media (max-width:820px){.navarrow{width:46px;height:56px}.navarrow svg{width:22px;height:22px}}
+@media (max-width:820px){.navarrow{top:auto;bottom:8px;transform:none;width:48px;height:48px;font-size:10px;opacity:.94}.navarrow svg{width:20px;height:20px}.navarrow.prev{left:8px}.navarrow.next{right:8px}}
+html{--kb:0px}
+@media (max-width:820px){.panel{padding-bottom:calc(14px + var(--kb))}}
 .fl-grid{fill:none;stroke:#000;stroke-opacity:.07;stroke-width:1.2}
 .fl-badge{fill:var(--ink);stroke:var(--surface);stroke-width:2}
 .fl-badge-t{fill:var(--surface);font-weight:700;font-size:11px;text-anchor:middle}
@@ -354,9 +355,12 @@ details textarea{margin:6px 0}
 .stage[data-dlg="1"] .near,.stage[data-dlg="1"] .dpad,.stage[data-dlg="1"] .hint{display:none!important}
 #scene[data-m=room] #pl{cursor:pointer}
 .chat-b{animation:chat-bob 1.1s ease-in-out infinite}
-@keyframes chat-bob{50%{transform:translate(8px,-62px)}}
+@keyframes chat-bob{50%{transform:translateY(-3px)}}
 @keyframes spot-pulse{0%,100%{fill-opacity:.15;stroke-opacity:.5}50%{fill-opacity:.55;stroke-opacity:1}}
 .spot-p{fill:#ffd84d;stroke:#ff6a00;stroke-width:3;stroke-linejoin:round;animation:spot-pulse .8s ease-in-out infinite}
+.top-tray{fill:var(--wood-l);stroke:var(--wood);stroke-width:1.5}
+.shelf-top{cursor:pointer}.shelf-top:hover .top-tray,.shelf-top.on .top-tray{fill:#f2c86b;stroke:#b86a00;stroke-width:2.5}
+.top-t{font-size:11px;font-weight:700;fill:var(--wood-text)}.top-l{fill:var(--ink);font-family:var(--mono)}.top-e{fill:var(--wood);opacity:.25}.top-s{font-size:7.5px;fill:var(--wood-text);opacity:.85}
 @media (max-width:640px){.rpg{padding:14px 12px 12px}.rpg-face{flex-basis:52px;height:62px}.rpg-text{font-size:19px}.rpg-opt{font-size:18px}.rpg-form input{font-size:18px}}
 .pill,.pills{display:none!important}
 .helper-btn{position:absolute;left:12px;top:12px;z-index:5;display:flex;align-items:center;gap:6px;background:#22379f;color:#fff;border:3px solid #fff;border-radius:999px;box-shadow:0 0 0 3px #121a4d,0 4px 12px rgba(0,0,0,.35);padding:3px 14px 3px 4px;font:700 15px "Noto Sans TC",system-ui,sans-serif;cursor:pointer}
@@ -373,46 +377,45 @@ html.m button,html.m select,html.m .row{min-height:44px}
 html.m input,html.m select,html.m textarea{font-size:16px!important}
 html.m .helper-btn{padding:5px 18px 5px 5px;font-size:17px}
 html.m .top h1{font-size:17px}
-html.m .main{grid-template-rows:minmax(300px,52vh) minmax(0,1fr)}
+html.m .main{grid-template-rows:max(300px,52vh) auto}
 html.m .panel{max-height:none}
 html.m .stage .hint{display:none}
 html.m .dpad{right:8px;bottom:8px;opacity:.92}
 </style></head><body>
-<div id="whbody">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<div id="whbody"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="ic-meter" viewBox="0 0 24 24">
-<rect x="0.8" y="10.2" width="4.6" height="4.6" rx="1" style="fill:currentColor"></rect>
-<rect x="18.6" y="10.2" width="4.6" height="4.6" rx="1" style="fill:currentColor"></rect>
-<circle cx="12" cy="12.5" r="8.6" style="fill:var(--surface);stroke:currentColor;stroke-width:1.8"></circle>
-<circle cx="12" cy="12.5" r="5.9" style="fill:none;stroke:currentColor;stroke-width:.9;opacity:.55"></circle>
-<rect x="8.6" y="8.7" width="6.8" height="3" rx=".7" style="fill:currentColor;opacity:.25"></rect>
-<path d="M12 12.5 L15.2 16" style="fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round"></path>
-<circle cx="12" cy="12.5" r="1.1" style="fill:currentColor"></circle>
+<rect x="0.8" y="10.2" width="4.6" height="4.6" rx="1" style="fill:currentColor"/>
+<rect x="18.6" y="10.2" width="4.6" height="4.6" rx="1" style="fill:currentColor"/>
+<circle cx="12" cy="12.5" r="8.6" style="fill:var(--surface);stroke:currentColor;stroke-width:1.8"/>
+<circle cx="12" cy="12.5" r="5.9" style="fill:none;stroke:currentColor;stroke-width:.9;opacity:.55"/>
+<rect x="8.6" y="8.7" width="6.8" height="3" rx=".7" style="fill:currentColor;opacity:.25"/>
+<path d="M12 12.5 L15.2 16" style="fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round"/>
+<circle cx="12" cy="12.5" r="1.1" style="fill:currentColor"/>
 </symbol>
 <symbol id="ic-pack" viewBox="0 0 24 24">
-<path d="M5.5 20 Q3.8 12 8.2 8.6 L15.8 8.6 Q20.2 12 18.5 20 Q12 22.6 5.5 20 Z" style="fill:var(--surface);stroke:currentColor;stroke-width:1.6;stroke-linejoin:round"></path>
-<path d="M8 8.6 L6.2 4.6 Q9 6 12 3.6 Q15 6 17.8 4.6 L16 8.6 Z" style="fill:currentColor;fill-opacity:.28;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round"></path>
-<path d="M8.4 9.2 H15.6" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"></path>
-<path d="M15.4 9.8 Q19 11 18 16" style="fill:none;stroke:currentColor;stroke-width:1.1;opacity:.55;stroke-linecap:round"></path>
+<path d="M5.5 20 Q3.8 12 8.2 8.6 L15.8 8.6 Q20.2 12 18.5 20 Q12 22.6 5.5 20 Z" style="fill:var(--surface);stroke:currentColor;stroke-width:1.6;stroke-linejoin:round"/>
+<path d="M8 8.6 L6.2 4.6 Q9 6 12 3.6 Q15 6 17.8 4.6 L16 8.6 Z" style="fill:currentColor;fill-opacity:.28;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M8.4 9.2 H15.6" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"/>
+<path d="M15.4 9.8 Q19 11 18 16" style="fill:none;stroke:currentColor;stroke-width:1.1;opacity:.55;stroke-linecap:round"/>
 </symbol>
 <symbol id="ic-box" viewBox="0 0 24 24">
-<path d="M2.6 9 L5.4 3.6 L18.6 3.6 L21.4 9 Z" style="fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round"></path>
-<rect x="2.6" y="9" width="18.8" height="12.2" rx="1" style="fill:var(--surface);stroke:currentColor;stroke-width:1.6"></rect>
-<rect x="9.8" y="9" width="4.4" height="6" style="fill:currentColor;fill-opacity:.4"></rect>
-<path d="M12 3.6 V9" style="fill:none;stroke:currentColor;stroke-width:1.2"></path>
+<path d="M2.6 9 L5.4 3.6 L18.6 3.6 L21.4 9 Z" style="fill:currentColor;fill-opacity:.3;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round"/>
+<rect x="2.6" y="9" width="18.8" height="12.2" rx="1" style="fill:var(--surface);stroke:currentColor;stroke-width:1.6"/>
+<rect x="9.8" y="9" width="4.4" height="6" style="fill:currentColor;fill-opacity:.4"/>
+<path d="M12 3.6 V9" style="fill:none;stroke:currentColor;stroke-width:1.2"/>
 </symbol>
 <symbol id="ic-bigmeter" viewBox="0 0 24 24">
-<ellipse cx="12" cy="19.6" rx="7.6" ry="2.3" style="fill:#1f5f9c;stroke:#0f3a63;stroke-width:.7"></ellipse>
-<rect x="9" y="6" width="6" height="12.6" style="fill:#2a73b8;stroke:#0f3a63;stroke-width:.7"></rect>
-<ellipse cx="12" cy="17.8" rx="7.6" ry="2.3" style="fill:#2a73b8;stroke:#0f3a63;stroke-width:.7"></ellipse>
-<rect x="2.2" y="14.6" width="5" height="6" rx="1" style="fill:#2a73b8;stroke:#0f3a63;stroke-width:.7"></rect>
-<rect x="1.4" y="16.4" width="1.6" height="3" rx=".6" style="fill:#f2c200"></rect>
-<ellipse cx="12" cy="5.4" rx="8.4" ry="2.7" style="fill:#2f80cc;stroke:#0f3a63;stroke-width:.7"></ellipse>
-<ellipse cx="12" cy="5.2" rx="5.6" ry="1.8" style="fill:#fff"></ellipse>
-<circle cx="5.6" cy="5.8" r=".7" style="fill:#0f3a63"></circle><circle cx="18.4" cy="5.8" r=".7" style="fill:#0f3a63"></circle>
+<ellipse cx="12" cy="19.6" rx="7.6" ry="2.3" style="fill:#1f5f9c;stroke:#0f3a63;stroke-width:.7"/>
+<rect x="9" y="6" width="6" height="12.6" style="fill:#2a73b8;stroke:#0f3a63;stroke-width:.7"/>
+<ellipse cx="12" cy="17.8" rx="7.6" ry="2.3" style="fill:#2a73b8;stroke:#0f3a63;stroke-width:.7"/>
+<rect x="2.2" y="14.6" width="5" height="6" rx="1" style="fill:#2a73b8;stroke:#0f3a63;stroke-width:.7"/>
+<rect x="1.4" y="16.4" width="1.6" height="3" rx=".6" style="fill:#f2c200"/>
+<ellipse cx="12" cy="5.4" rx="8.4" ry="2.7" style="fill:#2f80cc;stroke:#0f3a63;stroke-width:.7"/>
+<ellipse cx="12" cy="5.2" rx="5.6" ry="1.8" style="fill:#fff"/>
+<circle cx="5.6" cy="5.8" r=".7" style="fill:#0f3a63"/><circle cx="18.4" cy="5.8" r=".7" style="fill:#0f3a63"/>
 </symbol>
 </defs></svg>
-<div id="pop" class="pop" hidden="" role="dialog" aria-label="編輯格位"></div>
+<div id="pop" class="pop" hidden role="dialog" aria-label="編輯格位"></div>
 <div id="app">
   <header class="top">
     <h1>倉庫層架管理</h1>
@@ -426,20 +429,19 @@ html.m .dpad{right:8px;bottom:8px;opacity:.92}
       <svg id="scene" data-v="home" viewBox="0 0 1100 600" role="img" aria-label="倉庫層架與地面區示意圖"></svg>
       <div class="hint" id="hint"></div>
       <button class="helper-btn" id="helperBtn" type="button" aria-label="呼叫小幫手：找東西"><span class="hf"></span><span>找東西</span></button>
-      <div class="dlg" id="dlg" hidden=""></div>
-      <div class="near" id="near" hidden=""><span id="nearT"></span><button id="nearGo" type="button">查看 <kbd>Enter</kbd></button></div>
+      <div class="dlg" id="dlg" hidden></div>
+      <div class="near" id="near" hidden><span id="nearT"></span><button id="nearGo" type="button">查看 <kbd>Enter</kbd></button></div>
       <div class="dpad" id="dpad"><button class="u" data-d="u" aria-label="往上走">↑</button><button class="l" data-d="l" aria-label="往左走">←</button><button class="d" data-d="d" aria-label="往下走">↓</button><button class="r" data-d="r" aria-label="往右走">→</button></div>
-      <button class="back" id="btnBack" hidden="">↩ 返回上一層</button>
-      <button class="navarrow prev" id="btnPrev" aria-label="上一組層架" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span id="prevLbl"></span></button>
-      <button class="navarrow next" id="btnNext" aria-label="下一組層架" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span id="nextLbl"></span></button>
+      <button class="back" id="btnBack" hidden>↩ 返回上一層</button>
+      <button class="navarrow prev" id="btnPrev" aria-label="上一組層架" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="prevLbl"></span></button>
+      <button class="navarrow next" id="btnNext" aria-label="下一組層架" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="nextLbl"></span></button>
     </div>
     <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
 </div>
 </div>
-<script id="whdata" type="application/json">{"id":"xmwvd3fjt5qrr","zones":{"h1":{"rows":3,"per":2,"m":{"0-1":{"t":"pack","text":"13MM定表管","qty":1},"1-1":{"t":"pack","text":"13MM定表管","qty":1},"2-1":{"t":"pack","text":"40MM定表管","qty":1},"0-0":{"t":"box","text":"顯示器","qty":1}},"items":[],"note":""},"en":{"rows":4,"per":4,"m":{"0-2":{"t":"meter","text":"114F000862"},"0-3":{"t":"meter","text":"115E002694"},"1-2":{"t":"meter","text":"114F000861"},"1-3":{"t":"meter","text":"115E002693"}},"items":[],"note":""},"md":{"rows":5,"per":3,"m":{"0-0":{"t":"meter","text":"113D015660"},"0-1":{"t":"meter","text":"114D001199"},"0-2":{"t":"meter","text":"114D001200"},"1-0":{"t":"meter","text":"113D015659"},"1-1":{"t":"meter","text":"113D0001059"},"1-2":{"t":"meter","text":"108E000259"},"2-0":{"t":"meter","text":"113D015658"},"2-1":{"t":"meter","text":"111D019940"},"2-2":{"t":"meter","text":"113E000742"},"3-0":{"t":"meter","text":"112D006287"},"3-1":{"t":"meter","text":"113D001022"},"3-2":{"t":"meter","text":"109E000818"},"4-0":{"t":"meter","text":"109D000941"},"4-1":{"t":"meter","text":"112D006290"},"4-2":{"t":"meter","text":"109E000817"}},"items":[],"note":""},"s1l3L":{"rows":4,"per":5,"m":{"0-0":{"t":"meter","text":"114A083722"},"0-1":{"t":"meter","text":"114A082192"},"0-2":{"t":"meter","text":"114A083605"},"0-3":{"t":"meter","text":"114A083644"},"0-4":{"t":"meter","text":"114A083645"},"1-0":{"t":"meter","text":"114A083597"},"1-1":{"t":"meter","text":"114A082185"},"1-2":{"t":"meter","text":"114A083641"},"1-3":{"t":"meter","text":"114A080413"},"1-4":{"t":"meter","text":"114A083660"},"2-0":{"t":"meter","text":"114A083939"},"2-1":{"t":"meter","text":"114A080623"},"2-2":{"t":"meter","text":"114A080640"},"2-3":{"t":"meter","text":"114A082184"},"2-4":{"t":"meter","text":"114A082204"},"3-0":{"t":"meter","text":"114A082208"},"3-1":{"t":"meter","text":"114A082205"},"3-2":{"t":"meter","text":"114A082203"},"3-3":{"t":"meter","text":"114A082222"},"3-4":{"t":"meter","text":"114A082210"}},"items":[],"note":""},"s1l2L":{"rows":1,"per":5,"m":{"0-0":{"t":"meter","text":"114A083411"},"0-1":{"t":"meter","text":"114A083228"},"0-2":{"t":"meter","text":"114A082207"},"0-3":{"t":"meter","text":"114A080637"},"0-4":{"t":"meter","text":"114A083974"}},"items":[],"note":""},"s1l4L":{"rows":1,"per":2,"m":{"0-0":{"t":"box","text":"13MM銅製由令","qty":2},"0-1":{"t":"box","text":"20MM銅製由令","qty":2}},"items":[],"note":""},"s1l1L":{"rows":1,"per":3,"m":{"0-0":{"t":"pack","text":"13MM墊片","qty":1},"0-1":{"t":"pack","text":"13MM墊片","qty":1},"0-2":{"t":"box","text":"不鏽鋼六角螺絲","qty":1}},"items":[],"note":""},"h2":{"rows":3,"per":2,"m":{"0-1":{"t":"pack","text":"40MM定表管","qty":1},"1-1":{"t":"pack","text":"50MM定表管","qty":1},"2-1":{"t":"pack","text":"50MM定表管","qty":1}},"items":[],"note":""},"tf":{"rows":5,"per":2,"m":{"0-0":{"t":"pack","text":"13MM墊片","qty":1},"1-0":{"t":"pack","text":"20MM墊片","qty":1},"2-0":{"t":"pack","text":"25MM墊片","qty":1},"3-0":{"t":"pack","text":"40MM墊片","qty":1},"4-0":{"t":"pack","text":"50MM墊片","qty":1}},"items":[],"note":""},"tb":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s1l1R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s1l2R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s1l3R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s1l4R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s2l1L":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s2l1R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s2l2L":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s2l2R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s2l3L":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s2l3R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s2l4L":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s2l4R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s3l1L":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s3l1R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s3l2L":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s3l2R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s3l3L":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s3l3R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s3l4L":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s3l4R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s4l1L":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s4l1R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s4l2L":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s4l2R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s4l3L":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s4l3R":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s4l4L":{"rows":4,"per":10,"m":{},"items":[],"note":""},"s4l4R":{"rows":4,"per":10,"m":{},"items":[],"note":""}},"floor":{"fmwsy3u4k":{"name":"","order":0,"area":"mid","pos":0,"boxes":[{"m":["115B627191","115B627192","115B627193","115B627194","115B627195","115B627196","115B627197","115B627198","115B627199","115B627200"]},{"m":["115B627181","115B627182","115B627183","115B627184","115B627185","115B627186","115B627187","115B627188","115B627189","115B627190"]},{"m":["115B627171","115B627172","115B627173","115B627174","115B627175","115B627176","115B627177","115B627178","115B627179","115B627180"]},{"m":["115B627161","115B627162","115B627163","115B627164","115B627165","115B627166","115B627167","115B627168","115B627169","115B627170"]},{"m":["115B627151","115B627152","115B627153","115B627154","115B627155","115B627156","115B627157","115B627158","115B627159","115B627160"]},{"m":["115B627141","115B627142","115B627143","115B627144","115B627145","115B627146","115B627147","115B627148","115B627149","115B627150"]},{"m":["115B627131","115B627132","115B627133","115B627134","115B627135","115B627136","115B627137","115B627138","115B627139","115B627140"]},{"m":["115B627121","115B627122","115B627123","115B627124","115B627125","115B627126","115B627127","115B627128","115B627129","115B627130"]},{"m":["115B627111","115B627112","115B627113","115B627114","115B627115","115B627116","115B627117","115B627118","115B627119","115B627120"]},{"m":["115B627108","115B627109","115B627110","","","","","","",""]}],"items":[]},"fmwsy3mrc":{"name":"","order":1,"area":"mid","pos":5,"boxes":[{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]}],"items":[]},"fmwsxlg36":{"name":"","order":2,"area":"side","pos":0,"boxes":[{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]}],"items":[]},"fmwsy2p4q":{"name":"","order":3,"area":"side","pos":1,"boxes":[{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]}],"items":[]},"fmwsy2sgi":{"name":"","order":4,"area":"side","pos":2,"boxes":[{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]}],"items":[]},"fmwsy2ufc":{"name":"","order":5,"area":"side","pos":3,"boxes":[{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]}],"items":[]},"fmwsy2y75":{"name":"","order":6,"area":"side","pos":4,"boxes":[{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]},{"m":["","","","","","","","","",""]}],"items":[]}}}</script>
-<script id="whjs">
-/* ===== core: state, helpers, storage ===== */
+<script id="whdata" type="application/json">{"id": "u4ea8072379", "zones": {"h1": {"rows": 3, "per": 2, "m": {"0-1": {"t": "pack", "text": "13MM定表管", "qty": 1}, "1-1": {"t": "pack", "text": "13MM定表管", "qty": 1}, "2-1": {"t": "pack", "text": "40MM定表管", "qty": 1}, "0-0": {"t": "box", "text": "顯示器", "qty": 1}}, "items": [], "note": ""}, "en": {"rows": 4, "per": 4, "m": {"0-2": {"t": "meter", "text": "114F000862"}, "0-3": {"t": "meter", "text": "115E002694"}}, "items": [], "note": ""}, "md": {"rows": 5, "per": 3, "m": {"0-0": {"t": "meter", "text": "113D015660"}, "0-2": {"t": "meter", "text": "114D001200"}, "1-1": {"t": "meter", "text": "113D0001059"}, "1-2": {"t": "meter", "text": "108E000259"}, "2-1": {"t": "meter", "text": "111D019940"}, "2-2": {"t": "meter", "text": "113E000742"}, "3-0": {"t": "meter", "text": "112D006287"}, "3-1": {"t": "meter", "text": "113D001022"}, "3-2": {"t": "meter", "text": "109E000818"}, "4-0": {"t": "meter", "text": "109D000941"}, "4-1": {"t": "meter", "text": "112D006290"}, "4-2": {"t": "meter", "text": "109E000817"}}, "items": [], "note": ""}, "s1l3L": {"rows": 4, "per": 5, "m": {"0-0": {"t": "meter", "text": "114A083722"}, "0-1": {"t": "meter", "text": "114A082192"}, "0-2": {"t": "meter", "text": "114A083605"}, "0-3": {"t": "meter", "text": "114A083644"}, "0-4": {"t": "meter", "text": "114A083645"}, "1-0": {"t": "meter", "text": "114A083597"}, "1-1": {"t": "meter", "text": "114A082185"}, "1-2": {"t": "meter", "text": "114A083641"}, "1-3": {"t": "meter", "text": "114A080413"}, "1-4": {"t": "meter", "text": "114A083660"}, "2-0": {"t": "meter", "text": "114A083939"}, "2-1": {"t": "meter", "text": "114A080623"}, "2-2": {"t": "meter", "text": "114A080640"}, "2-3": {"t": "meter", "text": "114A082184"}, "2-4": {"t": "meter", "text": "114A082204"}, "3-0": {"t": "meter", "text": "114A082208"}, "3-1": {"t": "meter", "text": "114A082205"}, "3-2": {"t": "meter", "text": "114A082203"}, "3-3": {"t": "meter", "text": "114A082222"}, "3-4": {"t": "meter", "text": "114A082210"}}, "items": [], "note": ""}, "s1l2L": {"rows": 1, "per": 5, "m": {"0-0": {"t": "meter", "text": "114A083411"}, "0-2": {"t": "meter", "text": "114A082207"}, "0-4": {"t": "meter", "text": "114A083974"}}, "items": [], "note": ""}, "s1l4L": {"rows": 1, "per": 2, "m": {"0-0": {"t": "box", "text": "13MM銅製由令", "qty": 2}, "0-1": {"t": "box", "text": "20MM銅製由令", "qty": 2}}, "items": [], "note": ""}, "s1l1L": {"rows": 1, "per": 3, "m": {"0-0": {"t": "pack", "text": "13MM墊片", "qty": 1}, "0-1": {"t": "pack", "text": "13MM墊片", "qty": 1}, "0-2": {"t": "box", "text": "不鏽鋼六角螺絲", "qty": 1}}, "items": [], "note": ""}, "h2": {"rows": 3, "per": 2, "m": {"0-1": {"t": "pack", "text": "40MM定表管", "qty": 1}, "1-1": {"t": "pack", "text": "50MM定表管", "qty": 1}, "2-1": {"t": "pack", "text": "50MM定表管", "qty": 1}}, "items": [], "note": ""}, "tf": {"rows": 5, "per": 2, "m": {"0-0": {"t": "pack", "text": "13MM墊片", "qty": 1}, "1-0": {"t": "pack", "text": "20MM墊片", "qty": 1}, "2-0": {"t": "pack", "text": "25MM墊片", "qty": 1}, "3-0": {"t": "pack", "text": "40MM墊片", "qty": 1}, "4-0": {"t": "pack", "text": "50MM墊片", "qty": 1}}, "items": [], "note": ""}, "tb": {"rows": 5, "per": 5, "m": {"0-0": {"t": "meter", "text": "108D003748"}, "0-1": {"t": "meter", "text": "108D003750"}, "0-2": {"t": "meter", "text": "111D019933"}, "0-4": {"t": "meter", "text": "109E000217"}, "1-0": {"t": "meter", "text": "108D003752"}, "1-1": {"t": "meter", "text": "108D003755"}, "1-2": {"t": "meter", "text": "110D018752"}, "1-4": {"t": "meter", "text": "109E000216"}, "2-0": {"t": "meter", "text": "108D003747"}, "2-1": {"t": "meter", "text": "109D001894"}, "2-2": {"t": "meter", "text": "112D016796"}, "2-4": {"t": "meter", "text": "108E000258"}, "3-0": {"t": "meter", "text": "108D003751"}, "3-1": {"t": "meter", "text": "112D016984"}, "3-2": {"t": "meter", "text": "112D016791"}, "3-4": {"t": "meter", "text": "108E000228"}, "4-0": {"t": "meter", "text": "108D003754"}, "4-1": {"t": "meter", "text": "112D016786"}}, "items": [], "note": ""}, "s1l1R": {"rows": 1, "per": 5, "m": {"0-2": {"t": "meter", "text": "114B335742"}, "0-3": {"t": "meter", "text": "114B194770"}, "0-4": {"t": "meter", "text": "114B194046"}}, "items": [], "note": ""}, "s1l2R": {"rows": 2, "per": 6, "m": {"0-1": {"t": "meter", "text": "111B021089"}, "0-2": {"t": "meter", "text": "111B344663"}, "0-3": {"t": "meter", "text": "111B385763"}, "0-4": {"t": "meter", "text": "111B087630"}, "1-0": {"t": "meter", "text": "111B171248"}, "1-1": {"t": "meter", "text": "111B050165"}, "1-2": {"t": "meter", "text": "111B171001"}, "1-3": {"t": "meter", "text": "111B087632"}, "1-4": {"t": "meter", "text": "111B021028"}, "1-5": {"t": "meter", "text": "111B243935"}}, "items": [], "note": ""}, "s1l3R": {"rows": 2, "per": 6, "m": {"1-5": {"t": "meter", "text": "110B139312"}, "1-4": {"t": "meter", "text": "110B069012"}, "0-5": {"t": "meter", "text": "110B410749"}, "0-4": {"t": "meter", "text": "110B108590"}, "0-3": {"t": "meter", "text": "110B139358"}, "0-2": {"t": "meter", "text": "110B410771"}}, "items": [], "note": ""}, "s1l4R": {"rows": 4, "per": 10, "m": {"3-9": {"t": "meter", "text": "113B598401"}, "3-8": {"t": "meter", "text": "113B243992"}, "3-6": {"t": "pack", "text": "13MM水星塞", "qty": 1}, "2-6": {"t": "pack", "text": "20MM銅製由另", "qty": 1}}, "items": [], "note": ""}, "s2l1L": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s2l1R": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s2l2L": {"rows": 2, "per": 5, "m": {"0-0": {"t": "meter", "text": "112B360101"}, "0-1": {"t": "meter", "text": "112B078724"}, "1-0": {"t": "meter", "text": "112B211364"}, "1-1": {"t": "meter", "text": "112B211363"}, "0-2": {"t": "meter", "text": "112B146550"}, "0-3": {"t": "meter", "text": "112B360525"}}, "items": [], "note": ""}, "s2l2R": {"rows": 3, "per": 5, "m": {"0-0": {"t": "meter", "text": "110C133333"}, "0-1": {"t": "meter", "text": "110C032771"}, "0-2": {"t": "meter", "text": "110C032774"}, "0-3": {"t": "meter", "text": "110C015390"}, "0-4": {"t": "meter", "text": "110C032791"}, "1-0": {"t": "meter", "text": "110C172018"}, "1-1": {"t": "meter", "text": "110C172002"}, "1-2": {"t": "meter", "text": "110C172950"}, "1-3": {"t": "meter", "text": "110C032761"}, "1-4": {"t": "meter", "text": "110C015362"}, "2-3": {"t": "meter", "text": "110C080170"}, "2-4": {"t": "meter", "text": "110C032731"}}, "items": [], "note": ""}, "s2l3L": {"rows": 4, "per": 10, "m": {"0-0": {"t": "meter", "text": "108B017857"}, "0-1": {"t": "meter", "text": "108B045819"}, "0-2": {"t": "meter", "text": "108B045965"}, "0-3": {"t": "meter", "text": "108B066891"}, "0-4": {"t": "meter", "text": "108B461095"}, "0-5": {"t": "meter", "text": "108B819621"}, "1-0": {"t": "meter", "text": "108B170625"}, "1-1": {"t": "meter", "text": "108B416054"}, "1-2": {"t": "meter", "text": "108B291838"}, "1-3": {"t": "meter", "text": "108B696270"}, "1-4": {"t": "meter", "text": "108B066882"}, "2-0": {"t": "meter", "text": "108B017952"}, "2-1": {"t": "meter", "text": "108B069249"}, "2-2": {"t": "meter", "text": "108B170682"}, "2-3": {"t": "meter", "text": "108B066910"}, "2-4": {"t": "meter", "text": "108B045848"}, "2-5": {"t": "meter", "text": "108B566450"}, "3-0": {"t": "meter", "text": "108B416088"}, "3-1": {"t": "meter", "text": "108B818552"}, "3-2": {"t": "meter", "text": "108B383707"}, "3-3": {"t": "meter", "text": "108B739108"}, "3-4": {"t": "meter", "text": "108B017950"}, "3-5": {"t": "meter", "text": "108B259841"}, "3-6": {"t": "meter", "text": "108B566496"}, "3-7": {"t": "meter", "text": "108B696275"}}, "items": [], "note": ""}, "s2l3R": {"rows": 3, "per": 5, "m": {"0-0": {"t": "meter", "text": "109C050688"}, "0-1": {"t": "meter", "text": "109C050668"}, "0-2": {"t": "meter", "text": "109C090695"}, "0-3": {"t": "meter", "text": "109C137894"}, "0-4": {"t": "meter", "text": "109C050663"}, "1-0": {"t": "meter", "text": "109C126195"}, "1-1": {"t": "meter", "text": "109C025453"}, "1-2": {"t": "meter", "text": "109C050685"}, "1-3": {"t": "meter", "text": "109C137884"}, "1-4": {"t": "meter", "text": "109C026573"}, "2-4": {"t": "meter", "text": "109C050670"}}, "items": [], "note": ""}, "s2l4L": {"rows": 4, "per": 5, "m": {"0-0": {"t": "meter", "text": "109B152084"}, "0-1": {"t": "meter", "text": "109B268678"}, "0-2": {"t": "meter", "text": "109B608277"}, "0-3": {"t": "meter", "text": "109B608189"}, "1-0": {"t": "meter", "text": "109B391317"}, "1-1": {"t": "meter", "text": "109B118285"}, "1-2": {"t": "meter", "text": "109B578951"}, "1-3": {"t": "meter", "text": "109B345939"}, "1-4": {"t": "meter", "text": "109B268729"}, "2-0": {"t": "meter", "text": "109B346053"}, "2-1": {"t": "meter", "text": "109B420864"}, "2-3": {"t": "meter", "text": "109B268756"}, "2-4": {"t": "meter", "text": "109B118122"}, "3-0": {"t": "meter", "text": "109B578992"}, "3-1": {"t": "meter", "text": "109B578957"}, "3-2": {"t": "meter", "text": "109B391588"}, "3-3": {"t": "meter", "text": "109B017864"}, "3-4": {"t": "meter", "text": "109B346076"}}, "items": [], "note": ""}, "s2l4R": {"rows": 2, "per": 2, "m": {"0-1": {"t": "box", "text": "25MM銅製由另", "qty": 1}, "1-1": {"t": "box", "text": "25MM銅製由另", "qty": 1}}, "items": [], "note": ""}, "s3l1L": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s3l1R": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s3l2L": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s3l2R": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s3l3L": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s3l3R": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s3l4L": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s3l4R": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s4l1L": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s4l1R": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s4l2L": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s4l2R": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s4l3L": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s4l3R": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s4l4L": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "s4l4R": {"rows": 4, "per": 10, "m": {}, "items": [], "note": ""}, "cr": {"rows": 1, "per": 5, "m": {"0-0": {"t": "box", "text": "50MM銅製由令", "qty": 1}, "0-1": {"t": "box", "text": "50MM銅製由令", "qty": 1}, "0-2": {"t": "box", "text": "50MM銅製由令", "qty": 1}, "0-3": {"t": "box", "text": "50MM銅製由令", "qty": 1}, "0-4": {"t": "box", "text": "50MM銅製由令", "qty": 1}}, "items": [], "note": ""}}, "floor": {"fmwsy3u4k": {"name": "", "order": 0, "area": "mid", "pos": 0, "boxes": [{"m": ["115B627120", "115B627119", "115B627118", "115B627117", "115B627116", "115B627111", "115B627112", "115B627113", "115B627114", "115B627115"]}, {"m": ["115B627130", "115B627129", "115B627128", "115B627127", "115B627126", "115B627121", "115B627122", "115B627123", "115B627124", "115B627125"]}, {"m": ["115B627131", "", "", "", "", "", "", "", "", ""]}], "items": []}, "fmwsy3mrc": {"name": "", "order": 1, "area": "mid", "pos": 5, "boxes": [{"m": ["110C134383", "110C015351", "111C183243", "109C197049", "110C080163", "108C054326", "108C054320", "109C126121", "110C015350", "110C015322"]}, {"m": ["111C183239", "110A144327", "", "", "", "113A126081", "112A028900", "112A135937", "110A109755", "110A144097"]}], "items": []}, "fmwsxlg36": {"name": "", "order": 2, "area": "side", "pos": 0, "boxes": [{"m": ["", "", "", "", "", "", "", "", "", ""]}, {"m": ["", "", "", "", "", "", "", "", "", ""]}, {"m": ["", "", "", "", "", "", "", "", "", ""]}, {"m": ["", "", "", "", "", "", "", "", "", ""]}, {"m": ["", "", "", "", "", "", "", "", "", ""]}, {"m": ["", "", "", "", "", "", "", "", "", ""]}, {"m": ["", "", "", "", "", "", "", "", "", ""]}, {"m": ["", "", "", "", "", "", "", "", "", ""]}], "items": []}, "fmwsy2p4q": {"name": "", "order": 3, "area": "side", "pos": 1, "boxes": [{"m": ["112A028985", "112A084644", "112A248337", "112A084905", "112A249103", "112A176523", "112A248345", "112A176670", "112A085053", "112A029138"]}, {"m": ["112A029119", "112A028926", "112A135644", "112A135948", "112A176605", "112A176749", "112A249060", "112A028909", "112A084651", "112A085168"]}, {"m": ["112A176187", "112A084631", "112A248335", "112A176229", "112A084769", "112A028874", "112A136074", "112A176117", "112A028819", "112A085056"]}, {"m": ["112A248812", "", "", "", "", "", "", "", "", ""]}], "items": []}, "fmwsy2sgi": {"name": "", "order": 4, "area": "side", "pos": 2, "boxes": [{"m": ["112A277259", "112A277573", "112A277538", "112A277407", "112A277494", "112A277574", "112A277314", "112A277257", "112A277243", "112A277593"]}, {"m": ["", "", "", "", "", "", "", "112A277209", "112A277201", "112A277342"]}], "items": []}, "fmwsy2ufc": {"name": "", "order": 5, "area": "side", "pos": 3, "boxes": [{"m": ["", "", "", "", "", "", "", "", "", ""]}, {"m": ["", "", "", "", "", "", "", "", "", ""]}, {"m": ["", "", "", "", "", "", "", "", "", ""]}, {"m": ["", "", "", "", "", "", "", "", "", ""]}, {"m": ["", "111A014807", "111A014971", "111A087157", "111A086814", "", "", "", "", ""]}], "items": []}, "fmwsy2y75": {"name": "第7箱（最上）", "order": 6, "area": "side", "pos": 4, "boxes": [{"m": ["110A109632", "110A057024", "110A014809", "110A110193", "110A110191", "110A015369", "110A014951", "110A056906", "110A057145", "110A015365"]}, {"m": ["110A057055", "110A015057", "110A015188", "110A144085", "110A110284", "110A144304", "110A056919", "110A144139", "110A015456", "110A144160"]}, {"m": ["110A057292", "110A109921", "110A109648", "110A056852", "110A015572", "110A057175", "110A056696", "110A057300", "110A015510", "110A015569"]}, {"m": ["110A015481", "110A015495", "110A144222", "110A057270", "110A056673", "110A110047", "110A015462", "110A015222", "110A014858", "110A056674"]}, {"m": ["110A015005", "110A109745", "110A057136", "110A110238", "110A056778", "110A144221", "110A110034", "110A110063", "110A109889", "110A109793"]}, {"m": ["", "", "", "", "", "", "110A057170", "110A110138", "110A015257", "110A056895"]}, {"m": ["110A015303", "110A015143", "110A057073", "110A144314", "110A144355", "110A014893", "110A144336", "110A057201", "110A014892", "110A057247"]}], "items": []}, "fmxicwmlw": {"name": "", "order": 7, "pos": 3, "area": "mid", "boxes": [{"m": ["", "", "", "", "", "", "", "", "", ""]}], "items": []}}}</script>
+<script id="whjs">/* ===== core: state, helpers, storage ===== */
 const NS = 4, NL = 4;
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -456,9 +458,10 @@ const S = {
 const zid = (s, l, d) => `s${s + 1}l${l + 1}${d}`;
 const parseZid = id => { const m = /^s(\d)l(\d)([LR])$/.exec(id); return m ? { s: +m[1] - 1, l: +m[2] - 1, d: m[3] } : null; };
 const ZDEF = { tb: { rows: 4, per: 10 }, tf: { rows: 5, per: 2 }, en: { rows: 4, per: 4 }, md: { rows: 4, per: 5 }, h1: { rows: 3, per: 2 }, h2: { rows: 3, per: 2 }, cr: { rows: 1, per: 5 } };
+const isRZ = id => { const p = parseZid(id); return !!p && p.d === 'R'; };   /* right-hand shelf halves count their positions from the right edge */
 const isLeftZ = id => id === 'en' || id === 'md' || id === 'h1' || id === 'h2';
 const TABLES = { tf: '外側桌子（靠門）', tb: '內側桌子（最裡面）', en: '入口左側區（大型水量計）', md: '中型水量計區', h1: '第1組層架頂部', h2: '第2組層架頂部', cr: '預留紙箱位（最裡面）' };
-const newZone = id => Object.assign({ rows: 4, per: 10, m: {}, items: [], note: '' }, ZDEF[id] || {});
+const newZone = id => Object.assign({ rows: 4, per: 10, m: {}, items: [], note: '' }, ZDEF[id] || {}, isRZ(id) ? { rv: 1 } : {});
 const zoneView = () => (S.v.view === 'level' || S.v.view === 'table') && S.v.zone;
 const newBox = () => ({ m: Array(10).fill('') });
 /* the outer-table basket used to be 2 rows x 5 per row; it is now 5 rows x 2 per row: turn old entries around */
@@ -515,6 +518,18 @@ function loadLocal() {
 }
 function saveLocal() { try { localStorage.setItem(LS, JSON.stringify({ zones: S.zones, floor: S.floor })); } catch (e) {} }
 
+/* one-time move: older data numbered every shelf half from the left; right halves now count from the right.
+   Entries are re-keyed so each one stays exactly where it was drawn. */
+function migrateRV() {
+  let ch = false;
+  Object.keys(S.zones).forEach(id => {
+    const z = S.zones[id]; if (!isRZ(id) || !z || z.rv) return;
+    const per = z.per || 10, nm = {};
+    Object.entries(z.m || {}).forEach(([k, v]) => { const [r, c] = k.split('-').map(Number); nm[r + '-' + (c < per ? per - 1 - c : c)] = v; });
+    z.m = nm; z.rv = 1; ch = true; persist('zones', id);
+  });
+  return ch;
+}
 function setSync(st, msg) {
   S.sync = st;
   const el = $('#sync'); if (!el) return;
@@ -548,7 +563,7 @@ async function initDb() {
     const next = {};
     last[coll].docs.forEach(d => { next[d.id] = clone(d.data()); });
     const changed = JSON.stringify(S[coll]) !== JSON.stringify(next);
-    S[coll] = next; applied[coll] = true;
+    S[coll] = next; applied[coll] = true; if (coll === 'zones') migrateRV();
     return changed;
   };
   const handle = (coll, snap) => {
@@ -606,12 +621,12 @@ const shelfX = i => G.X0 + i * (G.SW + G.GAP);
 const levelY = l => G.Y0 + 12 + (NL - 1 - l) * G.LH;
 const f1 = n => (+n).toFixed(1);
 
-function dotsSVG(z, zx, zy, hl) {
+function dotsSVG(z, zx, zy, hl, rvId) {
   const pitch = 76 / z.per, ry = z.rows > 4 ? 26 / (z.rows - 1) : 8.5, r = Math.min(3.2, pitch * 0.34, ry * .4);
   let o = '';
   for (let r0 = 0; r0 < z.rows; r0++) for (let c = 0; c < z.per; c++) {
-    const k = r0 + '-' + c, so = sObj(z.m[k]), on = so ? ' on t-' + so.t : '', h = hl === k ? ' hl' : '';
-    o += `<circle class="dot${on}${h}" cx="${(zx + 6 + pitch * (c + .5)).toFixed(1)}" cy="${(zy + 21.75 + (r0 - (z.rows - 1) / 2) * ry).toFixed(1)}" r="${hl === k ? r * 1.5 : r}"/>`;
+    const k = r0 + '-' + c, so = sObj(z.m[k]), on = so ? ' on t-' + so.t : '', h = hl === k ? ' hl' : '', cd = rvId && isRZ(rvId) ? z.per - 1 - c : c;
+    o += `<circle class="dot${on}${h}" cx="${(zx + 6 + pitch * (cd + .5)).toFixed(1)}" cy="${(zy + 21.75 + (r0 - (z.rows - 1) / 2) * ry).toFixed(1)}" r="${hl === k ? r * 1.5 : r}"/>`;
   }
   return o;
 }
@@ -637,7 +652,7 @@ function zoneDetail(z, id, zx, zy, n, cap, W, H) {
   const f = x => x.toFixed(2);
   let o = '';
   for (let r = 0; r < z.rows; r++) for (let c = 0; c < z.per; c++) {
-    const k = r + '-' + c, a = sObj(z.m[k]), x = gx + (T ? r : c) * cw, y = gy + off + (T ? (flipV ? z.per - 1 - c : c) : r) * ch;
+    const k = r + '-' + c, a = sObj(z.m[k]), x = gx + (T ? r : (isRZ(id) ? z.per - 1 - c : c)) * cw, y = gy + off + (T ? (flipV ? z.per - 1 - c : c) : r) * ch;
     o += `<g class="slot${sel === k ? ' sel' : ''}" data-k="${k}"><rect class="slot-bg" x="${f(x + .3)}" y="${f(y + .3)}" width="${f(cw - .6)}" height="${f(ch - .6)}" rx=".9"/>`;
     if (a) {
       o += `<use class="ic ic-${a.t}" href="#ic-${id === 'en' && a.t === 'meter' ? 'bigmeter' : a.t}" x="${f(x + (cw - isz) / 2)}" y="${f(y + .6)}" width="${f(isz)}" height="${f(isz)}"/>`;
@@ -663,7 +678,7 @@ function zoneSVG(i, l, d) {
   if (detail) o += zoneDetail(z, id, zx, zy, n, cap);
   else {
     const cnt = `${n}/${cap}`;
-    o += dotsSVG(z, zx, zy);
+    o += dotsSVG(z, zx, zy, undefined, id);
     o += `<text class="ztext" x="${zx + 5}" y="${zy + 50}">${cnt}</text>`;
     if (z.note) o += `<text class="ztext" x="${zx + 83}" y="${zy + 50}" text-anchor="end">${esc(fit(z.note, 88 - 5 - cnt.length * 4.5 - 10, 7.5))}</text>`;
   }
@@ -690,7 +705,20 @@ function shelfSVG(i) {
     for (let yy = y + 16; yy < y + G.SH - 6; yy += 9) o += `<circle class="f-hole" cx="${ux + 4.5}" cy="${yy}" r="1.3"/>`;
   });
   o += `<rect class="f-up" x="${x}" y="${y}" width="${W}" height="8"/><rect class="f-beam-hi" x="${x}" y="${y}" width="${W}" height="1.4"/>`;
-  o += `<text class="shelf-title" x="${x + W / 2}" y="${y - 14}" text-anchor="middle">第${i + 1}組</text>`;
+  /* shelf sets 1 and 2 also have a usable top: a clickable tray above the frame */
+  if (i < 2) {
+    const tid = i ? 'h2' : 'h1', tz = S.zones[tid] ? getZone(tid) : newZone(tid), n = zoneCount(tz), cap = tz.rows * tz.per, on = S.v.zone === tid;
+    /* show the row nearest the middle floor (last "per" column), door side on the left, like the zoomed top view */
+    const cw = (W - 12) / tz.rows, fc = tz.per - 1, x0 = x + 6;
+    let ic = '';
+    for (let r = 0; r < tz.rows; r++) {
+      const a = sObj(tz.m[r + '-' + fc]), cx = x0 + cw * (r + .5), sz = Math.min(cw * .6, 20);
+      if (a) ic += `<use class="ic ic-${a.t}" href="#ic-${a.t}" x="${f1(cx - sz / 2)}" y="${y - 54}" width="${f1(sz)}" height="${f1(sz)}"/><text class="top-l" x="${f1(cx)}" y="${f1(y - 54 + sz + 7)}" text-anchor="middle" style="font-size:${f1(Math.min(7, Math.max(4.5, (cw - 3) / Math.max(1, tw(a.text, 1)))))}px">${esc(fit(a.text, cw - 3, Math.min(7, Math.max(4.5, (cw - 3) / Math.max(1, tw(a.text, 1))))))}</text>`;
+      else ic += `<circle class="top-e" cx="${f1(cx)}" cy="${y - 44}" r="${f1(Math.min(6, cw * .2))}"/>`;
+    }
+    o += `<g class="shelf-top${on ? ' on' : ''}" data-top="${tid}"><rect class="top-tray" x="${x + 2}" y="${y - 70}" width="${W - 4}" height="64" rx="5"/><rect class="f-beam" x="${x + 2}" y="${y - 10}" width="${W - 4}" height="4"/><text class="top-s" x="${x + W / 2}" y="${y - 59}" text-anchor="middle">頂部 · ${n}/${cap} 格 · 靠中間區域那排</text>${ic}</g>`;
+    o += `<text class="shelf-title" x="${x + W / 2}" y="${y - 80}" text-anchor="middle">第${i + 1}組</text>`;
+  } else o += `<text class="shelf-title" x="${x + W / 2}" y="${y - 14}" text-anchor="middle">第${i + 1}組</text>`;
   return o + `</g>`;
 }
 function frontSVG() {
@@ -749,7 +777,7 @@ function layerSVG() {
   if (!n) return o + `<text class="scount" x="240" y="200" style="font-size:16px">還沒有水表箱，請在右側按「＋ 疊上一箱」</text>`;
   const cur = curLayer(k), sl = S.v.sel && S.v.sel.type === 'box' && S.v.sel.id === id ? S.v.sel : null;
   const bh = Math.min(40, 340 / n), top = 30, bot = top + 340;
-  o += `<text class="scount" x="60" y="${top - 8}" style="font-size:13px;fill:#e8eefc;text-anchor:middle">共 ${n} 箱 · 點選要看的那一箱</text>`;
+  o += `<text class="scount" x="60" y="${top - 8}" style="font-size:12px;fill:#e8eefc;text-anchor:middle">共 ${n} 箱，點一箱查看</text>`;
   for (let bi = 0; bi < n; bi++) {
     const y = bot - (bi + 1) * bh, on = bi === cur, c = boxCount(boxes[bi]);
     o += `<g data-layer="${bi}" style="cursor:pointer"><rect class="${bi % 2 ? 'cr-b' : 'cr-a'}" x="0" y="${f1(y)}" width="120" height="${f1(bh - 3)}" rx="5" ${on ? 'stroke="#ffb300" stroke-width="5"' : ''}/><text x="60" y="${f1(y + bh / 2 + 4)}" text-anchor="middle" style="font:700 ${Math.min(15, bh * .5)}px system-ui,sans-serif;fill:#fff;pointer-events:none">第${bi + 1}箱 ${c}/10${on ? ' ◀' : ''}</text></g>`;
@@ -804,6 +832,7 @@ function tableSVG() {
   o += `<rect class="tbl-card" x="${zx - 1.5}" y="${zy - 1}" width="${Wd + 9}" height="${56 + dy}" rx="2.5"/>`;
   let o2 = '';
   if ((isLeftZ(id) && id !== 'en') || front) o2 += `<g class="dirl" font-size="3" fill="#2c4a52" text-anchor="middle" font-weight="700"><text x="-1" y="25" transform="rotate(-90 -1 25)">${id === 'md' ? '入口左側區（靠門）' : front ? '往後牆（裡面）' : '靠門口這一側'}</text><text x="86" y="25" transform="rotate(90 86 25)">${id === 'md' ? '層架' : front ? '靠門口這一側' : '往後牆（裡面）'}</text><text x="44" y="66.2">↓ 下方是中間地面區</text><text x="90" y="-4" text-anchor="end">↑ 牆壁</text></g>`;
+  if (id === 'tb') o2 += `<g class="dirl" font-size="3" fill="#2c4a52" text-anchor="middle" font-weight="700"><text x="44" y="-4">↑ 上方是靠牆那側</text><text x="44" y="${zy + 52.2 + dy + 9}">↓ 下方是中間地面區</text></g>`;
   return o + zoneDetail(z, id, zx, zy, n, cap, Wd, Hd) + o2;
 }
 /* ===== room view: isometric flat illustration, with a walkable character ===== */
@@ -930,7 +959,7 @@ function isoTable(id, dd, len) {
     const rows = zd.rows || 4, per = zd.per || 10;
     Object.keys(zd.m || {}).forEach(key => {
       const so = sObj(zd.m[key]); if (!so) return; const [r, c] = key.split('-').map(Number);
-      s += isoItem(so, 6.82 + r * (1.14 / rows), y0 + .15 + c * ((len - .3) / per), top, .2, .2, r, c);
+      s += isoItem(so, 6.82 + (rows - 1 - r) * (1.14 / rows), y0 + .15 + c * ((len - .3) / per), top, .2, .2, r, c);
     });
   }
   const name = TABLES[id];
@@ -1087,7 +1116,7 @@ function isoNear() {
 function isoDrawMe() {
   const pl = ISO.pl; if (!pl || !pl.isConnected) return;
   const p = I3(me.x, me.y, 0);
-  pl.innerHTML = `<ellipse cx="${f1(p[0])}" cy="${f1(p[1] + 1)}" rx="9" ry="3.6" fill="#3b3a4a" opacity=".2"/><g transform="translate(${f1(p[0])} ${f1(p[1])})">${isoFigure(me.f, me.t * 10, me.mv)}<rect x="-14" y="-50" width="28" height="54" fill="transparent"/>${S.v.dlg || me.mv || ISO.go ? '' : '<g class="chat-b" transform="translate(8 -58)"><rect x="-9" y="-9" width="22" height="15" rx="5" fill="#fff" stroke="#2c4a52" stroke-width="1.2"/><path d="M-3 6 L-6 11 L3 6Z" fill="#fff" stroke="#2c4a52" stroke-width="1.2" stroke-linejoin="round"/><circle cx="-3" cy="-1.5" r="1.6" fill="#2c4a52"/><circle cx="2" cy="-1.5" r="1.6" fill="#2c4a52"/><circle cx="7" cy="-1.5" r="1.6" fill="#2c4a52"/></g>'}</g>`;
+  pl.innerHTML = `<ellipse cx="${f1(p[0])}" cy="${f1(p[1] + 1)}" rx="9" ry="3.6" fill="#3b3a4a" opacity=".2"/><g transform="translate(${f1(p[0])} ${f1(p[1])})">${isoFigure(me.f, me.t * 10, me.mv)}<rect x="-14" y="-50" width="28" height="54" fill="transparent"/>${S.v.dlg || me.mv || ISO.go ? '' : '<g transform="translate(8 -58)"><g class="chat-b"><rect x="-9" y="-9" width="22" height="15" rx="5" fill="#fff" stroke="#2c4a52" stroke-width="1.2"/><path d="M-3 6 L-6 11 L3 6Z" fill="#fff" stroke="#2c4a52" stroke-width="1.2" stroke-linejoin="round"/><circle cx="-3" cy="-1.5" r="1.6" fill="#2c4a52"/><circle cx="2" cy="-1.5" r="1.6" fill="#2c4a52"/><circle cx="7" cy="-1.5" r="1.6" fill="#2c4a52"/></g></g>'}</g>`;
   /* sit between the things in front of and behind the character */
   const og = ISO.og, kids = [...og.children].filter(g => g !== pl); let last = -1, ref = null;
   const fr = g => +g.dataset.x0 >= me.x + .02 || +g.dataset.y0 >= me.y + .02, bh = g => me.x >= +g.dataset.x1 - .02 || me.y >= +g.dataset.y1 - .02;
@@ -1158,7 +1187,7 @@ function regionBoxFor(v) {
 }
 function targetBox() {
   const v = S.v;
-  if (v.view === 'shelf') return [shelfX(v.s) - 40, G.Y0 - 40, G.SW + 80, G.SH + 66];
+  if (v.view === 'shelf') { const ex = v.s < 2 ? 68 : 0; return [shelfX(v.s) - 40, G.Y0 - 40 - ex, G.SW + 80, G.SH + 66 + ex]; }
   if (v.view === 'level' && v.zone) { const p = parseZid(v.zone), r = zoneRect(p.s, p.l, p.d); return [r.x - 3, r.y - 3, 94, 60]; }
   if (v.view === 'level') return [shelfX(v.s) - 6, levelY(v.l) - 8, G.SW + 12, G.LH + 6];
   if (v.view === 'table') return [-12, -13, 112, 80];
@@ -1197,7 +1226,7 @@ function goRight() { reset({ view: 'right' }); renderAll(true); }
 function goShelf(s) { reset({ view: 'shelf', s }); renderAll(true); }
 function goLevel(s, l, side) { reset({ view: 'level', s, l, zone: side ? zid(s, l, side) : null }); renderAll(true); }
 function goFloor(stack, area) { const a = stack && S.floor[stack] ? areaOf(S.floor[stack]) : (area || S.v.area || 'mid'); reset({ view: 'floor', stack: stack || null, area: a }); renderAll(true); }
-function goTable(id) { reset({ view: 'table', zone: id }); renderAll(true); }
+function goTable(id) { reset({ view: 'table', zone: id, s: id === 'h1' ? 0 : id === 'h2' ? 1 : S.v.s }); renderAll(true); }
 function goBack() {
   const v = S.v;
   if (v.dlg) { dlgClose(); return; }
@@ -1205,11 +1234,13 @@ function goBack() {
   if (v.move) { v.move = null; renderAll(false); return; }
   if (v.panel) { v.panel = null; renderAll(false); return; }
   if (v.view === 'level' && v.zone) { reset({ view: 'level', zone: null }); renderAll(true); return; }
-  if (v.view === 'floor' && v.stack) { reset({ view: 'floor', stack: null }); renderAll(false); return; }
+  if (v.view === 'floor' && v.stack) { reset({ view: 'floor', stack: null }); renderAll(true); return; }
+  if (v.view === 'table' && (v.zone === 'h1' || v.zone === 'h2')) return goShelf(v.zone === 'h1' ? 0 : 1);   /* shelf tops belong to the shelf: back to that shelf */
+  if (v.view === 'table') return goHome();   /* entry, medium meters, tables, carton spots: straight back to the overview */
   if (v.view === 'table') return isLeftZ(v.zone) ? goLeft() : goRight();
   if (v.view === 'floor' && !v.stack && v.area === 'side') return goRight();
   if (v.view === 'level') return goShelf(v.s);
-  if (v.view === 'shelf') return goLeft();
+  if (v.view === 'shelf') return goHome();
   if (v.view !== 'home') return goHome();
 }
 
@@ -1253,6 +1284,7 @@ function sceneClick(e) {
     const sl = e.target.closest('[data-k]'); if (sl) return openSlotPop(sl.dataset.k);
     if (e.target.closest('[data-note]')) return openNotePop();
   }
+  const tp = e.target.closest('[data-top]'); if (tp) return goTable(tp.dataset.top);
   const t = e.target.closest('[data-side],[data-level],[data-shelf]');
   if (!t) return;
   const d = t.dataset, s = +d.shelf;
@@ -1272,18 +1304,20 @@ const HINTS = {
 };
 function renderCrumbs() {
   const v = S.v, c = [['全覽', 'home']];
-  if (v.view === 'left' || v.view === 'shelf' || v.view === 'level') c.push(['左側層架', 'left']);
-  if (v.view === 'shelf' || v.view === 'level') c.push([`第${v.s + 1}組`, 'shelf']);
+  const top = v.view === 'table' && (v.zone === 'h1' || v.zone === 'h2');
+  if (v.view === 'left' || v.view === 'shelf' || v.view === 'level' || top) c.push(['左側層架', 'left']);
+  if (v.view === 'shelf' || v.view === 'level' || top) c.push([`第${(top ? (v.zone === 'h1' ? 0 : 1) : v.s) + 1}組`, 'shelf']);
   if (v.view === 'level') c.push([`第${v.l + 1}層`, 'level']);
   if (v.view === 'level' && v.zone) c.push([SIDE_N[parseZid(v.zone).d], 'zone']);
-  if (v.view === 'right' || (v.view === 'table' && !isLeftZ(v.zone)) || (v.view === 'floor' && v.area === 'side')) c.push(['右側桌子', 'right']);
-  if (v.view === 'table') c.push([TABLES[v.zone] || '桌子', 'table']);
+  if (v.view === 'right' || (v.view === 'floor' && v.area === 'side')) c.push(['右側桌子', 'right']);
+  if (v.view === 'table') c.push([top ? '頂部' : (TABLES[v.zone] || '桌子'), 'table']);
   if (v.view === 'floor') c.push([AREAS[v.area || 'mid'].name, 'floor']);
   if (v.view === 'floor' && v.stack && S.floor[v.stack]) c.push([S.floor[v.stack].name || '未命名位置', 'stack']);
   $('#crumbs').innerHTML = c.map((x, i) => (i ? '<span class="sep">›</span>' : '') +
     `<button data-crumb="${x[1]}"${i === c.length - 1 ? ' aria-current="page"' : ''}>${esc(x[0])}</button>`).join('');
 }
 function renderAll(zoom) {
+  { const st = $('.stage'); if (st) { st.scrollTop = 0; st.scrollLeft = 0; } if (scrollY || scrollX) scrollTo(0, 0); }
   renderCrumbs();
   $('.stage').dataset.home = S.v.view === 'home' ? '1' : '0';
   const want = modeOf(S.v.view), prev = lastView;
@@ -1427,7 +1461,8 @@ function rightPanel() {
 }
 function shelfPanel() {
   const s = S.v.s;
-  return `<h2>第${s + 1}組層架</h2><p class="sub">選擇一層，或直接點圖上的層。</p>
+  return `<h2>第${s + 1}組層架</h2><p class="sub">選擇一層，或直接點圖上的層${s < 2 ? '（上方的「頂部」也可以點）' : ''}。</p>
+  ${s < 2 ? `<ul class="list"><li><button class="row" data-act="table" data-id="${s ? 'h2' : 'h1'}"><span>頂部（袋裝物料）</span><span class="meta">${tableStat(s ? 'h2' : 'h1').n}/${tableStat(s ? 'h2' : 'h1').cap} 格</span></button></li></ul>` : ''}
   <ul class="list">${[3, 2, 1, 0].map(l => {
     const f = d => { const z = S.zones[zid(s, l, d)]; return z ? zoneCount(z) : 0; };
     return `<li><button class="row" data-act="level" data-l="${l}"><span>第${l + 1}層</span><span class="meta">左${f('L')} 右${f('R')}</span></button></li>`;
@@ -1488,6 +1523,7 @@ function zonePanel() {
   const rows = slots.map(({ k, o }) => `<li><button class="row" data-act="open-slot" data-k="${k}"><span class="li">${icon(o.t)}${esc(o.text)}</span><span class="meta">${posText(k)}${o.t !== 'meter' ? ' ×' + (+o.qty || 1) : ''}</span></button></li>`).join('');
   const legacy = z.items.length ? `<h3>舊版物料（未指定格位）</h3><ul class="items">${z.items.map((it, i) => `<li><span class="kind">${it.kind === 'box' ? '盒' : '包'}</span><span class="nm">${esc(it.name)}</span><span class="qty"><b>${it.qty}</b></span><button class="ghost" data-act="del-item" data-i="${i}" aria-label="刪除">✕</button></li>`).join('')}</ul><div class="rowbtns"><button data-act="migrate-items">放入空格</button></div>` : '';
   return `<div class="ph"><div><h2>${zoneName(id)}</h2><p class="sub">已用 ${n}/${cap} 格 · 水表 ${sm.m} · ${sumText(sm)}</p></div></div>
+  ${isRZ(id) ? '<p class="sub"><b>位的編號從右邊算起</b>（右邊第一格是第 1 位）。</p>' : parseZid(id) ? '<p class="sub"><b>位的編號從左邊算起</b>（左邊第一格是第 1 位）。</p>' : ''}
   <p class="sub">在左邊放大的圖上點一個格位，選擇水表、一包或一盒，輸入想呈現的文字。已放的位置再點一次，就會跳出文字。</p>
   <h3>區域訊息</h3>
   <p style="margin:0 0 8px;overflow-wrap:anywhere">${z.note ? esc(z.note) : '<span class="sub">尚未填寫。也可以直接點圖上統計數字右邊的位置。</span>'}</p>
@@ -1506,7 +1542,7 @@ function boxBlock(k, bi, sel) {
     return `<button class="cell${val ? ' on' : ''}${se}" data-act="bslot" data-b="${bi}" data-i="${i}" title="${esc(val)}" aria-label="第${bi + 1}箱${name}${j + 1}${val ? ' ' + esc(val) : ' 空'}">${val ? (val.length > 5 ? `<span class="cv">${esc(val.slice(0, Math.ceil(val.length / 2)))}<br>${esc(val.slice(Math.ceil(val.length / 2)))}</span>` : esc(val)) : j + 1}</button>`;
   }).join('')}</div>`;
   const tag = bi === k.boxes.length - 1 ? '（最上）' : bi === 0 ? '（最下）' : '';
-  return `<div class="box"><div class="bh">第${bi + 1}箱${tag} · ${boxCount(b)}/10 <button type="button" class="ghost" data-act="mv-box" data-b="${bi}" style="float:right;padding:2px 8px;font-size:12px">移動這箱</button></div><div class="bgrid">${side(0, '左')}${side(5, '右')}</div></div>`;
+  return `<div class="box"><div class="bh">第${bi + 1}箱${tag} · ${boxCount(b)}/10 <button type="button" class="ghost" data-act="mv-box" data-b="${bi}" style="float:right;padding:2px 8px;font-size:12px">移到別疊</button></div><div class="rowbtns" style="margin:0 0 6px"><button type="button" data-act="box-up" data-b="${bi}"${bi >= k.boxes.length - 1 ? ' disabled' : ''}>↑ 往上一層</button><button type="button" data-act="box-down" data-b="${bi}"${bi <= 0 ? ' disabled' : ''}>↓ 往下一層</button><button type="button" data-act="box-ins" data-b="${bi}" data-w="above">＋ 上方插入一箱</button><button type="button" data-act="box-ins" data-b="${bi}" data-w="below">＋ 下方插入一箱</button></div><div class="bgrid">${side(0, '左')}${side(5, '右')}</div></div>`;
 }
 function stackPanel() {
   const id = S.v.stack, k = getStack(id), sel = S.v.sel && S.v.sel.type === 'box' ? S.v.sel : null, top = k.boxes[k.boxes.length - 1];
@@ -1517,8 +1553,8 @@ function stackPanel() {
   return `<div class="ph"><div><h2>${esc(k.name || '未命名位置')}</h2><p class="sub">${AREAS[areaOf(k)].name} · ${posName(stackPos()[id], areaOf(k))} · ${k.boxes.length} 箱 · 水表 ${stackCount(k)} 顆 · ${itemText(k.items)}</p></div></div>
   ${mvb}
   <label class="f stackname" style="display:block;font-size:12.5px;color:var(--muted)">位置名稱<input id="stackName" value="${esc(k.name || '')}" placeholder="例如 門口左側"></label>
-  <h3>水表箱（由上往下）</h3>
-  ${k.boxes.length ? [...k.boxes.keys()].reverse().map(bi => boxBlock(k, bi, sel)).join('') : '<p class="empty">這個位置還沒有水表箱。</p>'}
+  <h3>目前選的水表箱</h3>
+  ${k.boxes.length ? `<p class="sub" style="margin:0 0 6px">共 ${k.boxes.length} 箱。在左邊大圖點「第幾箱」切換，直接點格子輸入。</p>${boxBlock(k, curLayer(k), sel)}` : '<p class="empty">這個位置還沒有水表箱。</p>'}
   <div class="rowbtns"><button data-act="mv-stack">移動這一疊</button>${Object.keys(AREAS).filter(a => a !== areaOf(k)).map(a => `<button data-act="to-area" data-a="${a}">搬到${AREAS[a].name}</button>`).join('')}</div>
   <div class="rowbtns"><button class="primary" data-act="add-box">＋ 疊上一箱</button><button data-act="rm-box"${k.boxes.length ? '' : ' disabled'}>移除最上面一箱</button></div>
   ${confirm}${slotForm(sel)}${itemsSection(k)}
@@ -1648,7 +1684,7 @@ function movePick(t) {
   S.floor[tid].boxes.push(bx); persist('floor', tid);
   if (tid !== mv.id && !src.boxes.length && !(src.items || []).length) delete S.floor[mv.id];
   persist('floor', mv.id);
-  reset({ view: 'floor', stack: tid, area }); renderAll(false);
+  reset({ view: 'floor', stack: tid, area }); renderAll(true);
 }
 function act(a, el) {
   const v = S.v, c = cur(), d = el.dataset;
@@ -1705,6 +1741,14 @@ function act(a, el) {
     case 'mv-stack': materializePos(curArea()); v.move = { kind: 'stack', id: v.stack }; return renderAll(false);
     case 'mv-box': materializePos(curArea()); v.move = { kind: 'box', id: v.stack, b: +d.b }; return renderAll(false);
     case 'mv-cancel': v.move = null; return renderAll(false);
+    case 'box-up': case 'box-down': {
+      const bs = c.doc.boxes, i = +d.b, j = a === 'box-up' ? i + 1 : i - 1; if (j < 0 || j >= bs.length) return;
+      [bs[i], bs[j]] = [bs[j], bs[i]]; v.layer = j; v.sel = null; v.dup = null; save(); renderScene(true); return renderPanel();
+    }
+    case 'box-ins': {
+      const i = +d.b, at = d.w === 'below' ? i : i + 1; c.doc.boxes.splice(at, 0, newBox());
+      v.layer = at; v.sel = null; v.dup = null; save(); renderScene(true); return renderPanel();
+    }
     case 'add-box': c.doc.boxes.push(newBox()); v.layer = null; v.sel = null; save(); renderScene(true); return renderPanel();
     case 'rm-box': if (!c.doc.boxes.length) return; if (boxCount(c.doc.boxes[c.doc.boxes.length - 1])) { v.confirm = 'rmbox'; return renderPanel(); } c.doc.boxes.pop(); v.sel = null; save(); return renderPanel();
     case 'rm-box-yes': c.doc.boxes.pop(); v.confirm = null; v.sel = null; v.layer = null; save(); renderScene(true); return renderPanel();
@@ -1770,13 +1814,26 @@ function positionPop() {
   const el = $('#pop'), v = S.v;
   if (el.hidden || !v.pop) return;
   const a = v.pop.mode === 'note' ? svg.querySelector('[data-note]') : (v.sel ? svg.querySelector(`[data-k="${v.sel.key}"]`) : null);
-  const r = (a || svg).getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = innerWidth, vh = innerHeight;
+  const vv = window.visualViewport, vt = vv ? vv.offsetTop : 0, vh = vv ? vv.height : innerHeight, kb = innerHeight - vh - vt > 100;
+  const r = (a || svg).getBoundingClientRect(), vw = innerWidth;
+  el.style.maxHeight = (vh - 16) + 'px'; el.style.overflowY = 'auto';
+  const w = el.offsetWidth, h = el.offsetHeight;
   const left = Math.max(8, Math.min(vw - w - 8, r.left + r.width / 2 - w / 2));
   let top = r.bottom + 8;
-  if (top + h > vh - 8) top = r.top - h - 8;
-  if (top < 8) top = Math.max(8, vh - h - 8);
+  if (top + h > vt + vh - 8) top = r.top - h - 8;
+  if (top < vt + 8) top = Math.max(vt + 8, vt + vh - h - 8);
+  if (kb) top = vt + 8;   /* phone keyboard open: keep the box in the visible part so typing stays in view */
   el.style.left = left + 'px'; el.style.top = top + 'px';
 }
+if (window.visualViewport) {
+  const kbSync = () => { const vv = window.visualViewport; document.documentElement.style.setProperty('--kb', Math.max(0, innerHeight - vv.height - vv.offsetTop) + 'px'); positionPop(); };
+  window.visualViewport.addEventListener('resize', kbSync); window.visualViewport.addEventListener('scroll', kbSync);
+}
+document.addEventListener('focusin', e => {
+  const t = e.target, pn = t && t.closest && t.closest('.panel'); if (!t || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || !pn) return;
+  /* only the side panel is scrolled (never the page or the picture), so nothing else gets shifted */
+  setTimeout(() => { try { const a = t.getBoundingClientRect(), b = pn.getBoundingClientRect(), vv = window.visualViewport, bot = Math.min(b.bottom, vv ? vv.offsetTop + vv.height : innerHeight); pn.scrollTop += (a.top + a.height / 2) - (b.top + bot) / 2; } catch (x) {} }, 350);
+});
 function renderPop(focus) {
   const el = $('#pop'), v = S.v;
   if (!v.pop || !zoneView() || (v.pop.mode !== 'note' && !v.sel)) { v.pop = null; el.hidden = true; el.innerHTML = ''; return; }
@@ -1868,7 +1925,7 @@ document.addEventListener('click', e => {
 window.addEventListener('resize', positionPop);
 
 /* ----- start ----- */
-loadLocal();
+loadLocal(); migrateRV();
 renderAll(false);
 setVB(targetBox());
 initDb();
@@ -1988,6 +2045,7 @@ function xlExportRows() {
       .forEach(({ k, o }) => { const [r, c] = k.split('-').map(Number); slots.push([zoneName(id), r + 1, c + 1, xlTypeName(o.t), o.text, o.t === 'meter' ? '' : (+o.qty || 1)]); });
     (z.items || []).forEach(i => items.push([zoneName(id), '', i.kind === 'box' ? '盒' : '包', i.name, +i.qty || 1]));
   });
+  cfg.push(['編號規則', '右側層架的「位」從右邊算起、左側從左邊算起（請勿刪除這一列）', '', '']);
   Object.keys(AREAS).forEach(area => {
     const A = AREAS[area], pm = stackPos(area);
     stackList(area).forEach(([id, k]) => {
@@ -2043,7 +2101,9 @@ function xlPlan(sh) {
   const Z = id => { if (!next.zones[id]) next.zones[id] = newZone(id); const z = next.zones[id]; z.m = z.m || {}; z.items = z.items || []; z.rows = z.rows || ZDEF[id]?.rows || 4; z.per = z.per || ZDEF[id]?.per || 10; return z; };
   Object.values(next.zones).forEach(z => { z.m = {}; });
   let grew = 0;
+  let newRule = false;
   lines('區域設定').forEach(({ c, n }) => {
+    if (xlNorm(c[0]) === xlNorm('編號規則')) { newRule = true; return; }
     const id = zmap[xlNorm(c[0])]; if (!id) return err('區域設定', n, `找不到區域「${c[0]}」`);
     const z = Z(id), r = xlInt(c[1]), p = xlInt(c[2]);
     if (String(c[1]).trim() !== '') { if (!(r >= 1 && r <= 20)) return err('區域設定', n, '排數要是 1 到 20'); z.rows = r; }
@@ -2060,6 +2120,11 @@ function xlPlan(sh) {
     const z = Z(id); if (r > z.rows) { z.rows = r; grew++; } if (p > z.per) { z.per = p; grew++; }
     z.m[(r - 1) + '-' + (p - 1)] = kind === 'meter' ? { t: 'meter', text } : { t: kind, text, qty: Math.max(1, xlInt(c[5]) || 1) };
   });
+  if (!newRule) {   /* an Excel saved before right-hand shelves counted from the right: convert so every entry keeps its place */
+    let conv = 0;
+    Object.entries(next.zones).forEach(([id, z]) => { if (!isRZ(id) || !z.m) return; const per = z.per || 10, nm = {}; Object.entries(z.m).forEach(([k, v]) => { const [r, c] = k.split('-').map(Number); nm[r + '-' + (per - 1 - c)] = v; conv++; }); z.m = nm; });
+    if (conv) warn.push('這份 Excel 是舊版匯出的：右側層架的位已自動換成「從右邊算起」，每筆資料的實際位置不變。');
+  }
   if (!sh['格位']) errs.push('找不到「格位」工作表，這不是由本頁匯出的檔案。');
   if (grew) warn.push(`有 ${grew} 處格位超出原本的排數或位數，已自動加大。`);
   /* materials not tied to a slot */
@@ -2238,7 +2303,7 @@ function srSpot(sp, b) {
   if (sp.shelf != null && sp.level != null) {
     const y0 = b.y0, X = 1.3, ya = sp.side === 'R' ? y0 + .12 : y0 + SHL / 2, yb = sp.side === 'R' ? y0 + SHL / 2 : y0 + SHL - .12, za = .2 + sp.level * .9, zb = za + .75;
     let c = '';
-    if (sp.col != null) { const per = sp.per || 1, w = (yb - ya) / per, y1 = yb - sp.col * w, y0c = y1 - w; c = cell([I3(X, y0c, zb), I3(X, y1, zb), I3(X, y1, za), I3(X, y0c, za)]); for (let k = 1; k < per; k++) { const yy = yb - k * w; c += `<polyline points="${isoPts([I3(X, yy, zb), I3(X, yy, za)])}" fill="none" stroke="#b86a00" stroke-width="1.2"/>`; } }
+    if (sp.col != null) { const per = sp.per || 1, w = (yb - ya) / per, y1 = sp.side === 'R' ? ya + (sp.col + 1) * w : yb - sp.col * w, y0c = y1 - w; c = cell([I3(X, y0c, zb), I3(X, y1, zb), I3(X, y1, za), I3(X, y0c, za)]); for (let k = 1; k < per; k++) { const yy = yb - k * w; c += `<polyline points="${isoPts([I3(X, yy, zb), I3(X, yy, za)])}" fill="none" stroke="#b86a00" stroke-width="1.2"/>`; } }
     return `<g class="spot" pointer-events="none">${poly([I3(X, ya, zb), I3(X, yb, zb), I3(X, yb, za), I3(X, ya, za)])}${c}</g>`;
   }
   if (sp.stack && sp.box != null && sp.box < 6) {
